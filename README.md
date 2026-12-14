@@ -1,6 +1,7 @@
 # StrataScale AI Sales Agent
 
-**Live Deployed App:** https://ais-pre-cele3tev2hfzjciclpdcul-274569230580.asia-east1.run.app
+- **Live Deployed App (Cloud Run):** [stratascale-ai-sales-agent-897735898106.asia-southeast1.run.app](https://stratascale-ai-sales-agent-897735898106.asia-southeast1.run.app)
+- **Live Development Preview:** [ais-dev-cele3tev2hfzjciclpdcul-274569230580.asia-east1.run.app](https://ais-dev-cele3tev2hfzjciclpdcul-274569230580.asia-east1.run.app)
 
 An end-to-end autonomous B2B AI Sales Agent built for the **Forward Deployed Engineer (FDE)** assignment. The system executes the full revenue workflow for **StrataScale** (a Cloud FinOps & Kubernetes Autoscaling platform)—from omnichannel lead ingestion and tool-grounded qualification to objection handling, policy-enforced quoting, autonomous follow-ups, failure recovery, and automated Business Intelligence reporting.
 

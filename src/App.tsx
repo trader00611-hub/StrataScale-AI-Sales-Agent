@@ -265,7 +265,16 @@ export default function App() {
       {/* Desktop Sidebar */}
       <aside className="hidden w-60 shrink-0 flex-col justify-between border-r border-slate-200 bg-white lg:flex">
         <div>
-          <div className="flex h-14 items-center border-b border-slate-200 px-5">
+          <div className="flex h-14 items-center gap-2.5 border-b border-slate-200 px-5">
+            <svg
+              viewBox="0 0 24 24"
+              className="h-5 w-5 shrink-0"
+              aria-hidden="true"
+            >
+              <polygon points="5,5 21,5 19,8.5 3,8.5" fill="#2563EB" />
+              <polygon points="4,10.5 20,10.5 18,14 2,14" fill="#0F172A" />
+              <polygon points="3,16 19,16 17,19.5 1,19.5" fill="#0F172A" />
+            </svg>
             <span className="font-display text-base font-bold tracking-tight text-slate-900 whitespace-nowrap">
               StrataScale
             </span>

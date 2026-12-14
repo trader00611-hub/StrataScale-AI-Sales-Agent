@@ -12,7 +12,7 @@ import {
 import { store } from './server/store.ts';
 import type { Channel, Lead, ProductSku } from './src/shared/types.ts';
 
-const PORT = 3000;
+const PORT = Number(process.env.PORT) || 3000;
 
 async function startServer() {
   const app = express();

@@ -819,10 +819,18 @@ class Store {
   }
 
   private saveData(data: AppBootstrap): void {
-    if (!fs.existsSync(DATA_DIR)) {
-      fs.mkdirSync(DATA_DIR, { recursive: true });
+    try {
+      if (!fs.existsSync(DATA_DIR)) {
+        fs.mkdirSync(DATA_DIR, { recursive: true });
+      }
+      fs.writeFileSync(DB_FILE, JSON.stringify(data, null, 2), 'utf-8');
+    } catch {
+      try {
+        fs.writeFileSync('/tmp/stratascale-db.json', JSON.stringify(data, null, 2), 'utf-8');
+      } catch {
+        // Keep in-memory state if filesystem is read-only
+      }
     }
-    fs.writeFileSync(DB_FILE, JSON.stringify(data, null, 2), 'utf-8');
   }
 
   public save(): void {
