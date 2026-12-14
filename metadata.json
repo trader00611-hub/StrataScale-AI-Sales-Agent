@@ -1,0 +1,6 @@
+{
+  "name": "StrataScale AI Sales Agent",
+  "description": "End-to-end AI sales agent for Cloud FinOps & Kubernetes automation with tool-grounded quoting, autonomous follow-ups, evaluation metrics, and automated BI reporting.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
