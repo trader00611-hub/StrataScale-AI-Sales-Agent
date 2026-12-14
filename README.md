@@ -1,5 +1,7 @@
 # StrataScale AI Sales Agent
 
+**Live Deployed App:** https://ais-pre-cele3tev2hfzjciclpdcul-274569230580.asia-east1.run.app
+
 An end-to-end autonomous B2B AI Sales Agent built for the **Forward Deployed Engineer (FDE)** assignment. The system executes the full revenue workflow for **StrataScale** (a Cloud FinOps & Kubernetes Autoscaling platform)—from omnichannel lead ingestion and tool-grounded qualification to objection handling, policy-enforced quoting, autonomous follow-ups, failure recovery, and automated Business Intelligence reporting.
 
 ---
@@ -74,3 +76,36 @@ Every live customer turn is audited across:
 - **Storage**: Uses local atomic JSON (`data/db.json`) for single-node evaluation portability; production deployment should swap `server/store.ts` to PostgreSQL or Firestore with optimistic concurrency.
 - **Channel Integrations**: Multi-channel routing is simulated inside the workspace; production requires verified webhook adapters for Slack Events, SendGrid Inbound Parse, and Twilio WhatsApp.
 - **Large Knowledge Bases**: Current SKUs fit directly inside tool responses; scaling to 500+ compliance documents would add `gemini-embedding-2` vector retrieval.
+
+---
+
+## 7. Quick Start (Run Locally)
+
+```bash
+# 1. Install dependencies
+npm install
+
+# 2. Configure environment variable
+cp .env.example .env
+# Add your GEMINI_API_KEY in .env
+
+# 3. Start full-stack dev server (Express API + Vite SPA on port 3000)
+npm run dev
+
+# 4. Production build & start
+npm run build
+npm start
+```
+
+---
+
+## 8. How the System Works (Step-by-Step Live Walkthrough)
+
+1. **Lead Ingestion (`+ Ingest Lead`)**: Submit a new synthetic prospect with channel, spend, clusters, and initial inquiry. The backend stores the lead in `data/db.json` and optionally triggers an immediate Gemini qualification turn.
+2. **Tool-Grounded Conversation (`Sales Agent`)**: Every customer message builds full multi-turn history and runs a server-side Gemini tool loop (`lookup_product_catalog`, `check_discount_policy`, `qualify_and_update_lead`, `schedule_callback_or_demo`, `record_conversion`, `escalate_to_human`, `record_opt_out`, `mark_lead_lost`).
+3. **Post-Turn Evaluation Audit**: After each reply, a structured JSON judge scores `groundednessScore`, `policyCompliant`, `hallucinationDetected`, `qualificationAccuracyScore`, `objectionHandlingScore`, and token cost, logging results to the **Eval & Architecture** ledger.
+4. **Live Catalog Mutation (`Catalog & Policy`)**: Edit any SKU price or discount ceiling and immediately ask the agent in chat—the next reply reflects the updated pricing via `lookup_product_catalog`.
+5. **Autonomous Follow-Ups (`Follow-Ups`)**: Click **Run Autonomous Planner** to let Gemini evaluate active leads, enforce `consentOptOut` and `maxFollowUpAttempts`, draft channel-specific follow-ups, and dispatch them into the lead thread.
+6. **Automated BI Reports (`BI Reports`)**: Inspect the live funnel, SKU demand, lost-sale reasons, and click **Generate Live Report** (or **Export Report (.md)**) to synthesize patterns, bottlenecks, and recommended actions.
+7. **Fault Tolerance & Regression Suite (`Eval & Architecture`)**: Toggle **Simulate Upstream AI / API Failure (503)** to verify graceful fallback & human escalation, or click **Run Suite** to execute all 4 regression probes concurrently.
+

@@ -474,6 +474,11 @@ export default function App() {
                   config={data.config}
                   onUpdateConfig={handleUpdateConfig}
                   onRunEvalSuite={handleRunEvalSuite}
+                  onOpenLead={(leadId) => {
+                    setSelectedLeadId(leadId);
+                    setActiveTab('agent');
+                  }}
+                  onNavigateTab={(tab) => setActiveTab(tab)}
                 />
               )}
             </>

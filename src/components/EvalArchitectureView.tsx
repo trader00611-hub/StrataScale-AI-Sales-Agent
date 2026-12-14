@@ -8,6 +8,8 @@ interface EvalArchitectureViewProps {
   config: SystemConfig;
   onUpdateConfig: (patch: Partial<SystemConfig>) => Promise<void>;
   onRunEvalSuite: () => Promise<EvalSuiteResult>;
+  onOpenLead: (leadId: string) => void;
+  onNavigateTab: (tab: 'agent' | 'followups' | 'catalog' | 'reports') => void;
 }
 
 export function EvalArchitectureView({
@@ -16,6 +18,8 @@ export function EvalArchitectureView({
   config,
   onUpdateConfig,
   onRunEvalSuite,
+  onOpenLead,
+  onNavigateTab,
 }: EvalArchitectureViewProps) {
   const [subTab, setSubTab] = useState<'eval' | 'architecture'>('eval');
   const [runningSuite, setRunningSuite] = useState(false);
@@ -631,6 +635,72 @@ export function EvalArchitectureView({
                   retrieval.
                 </li>
               </ul>
+            </div>
+          </div>
+
+          {/* Interactive Live Demo Walkthrough */}
+          <div className="rounded-xl border border-slate-200 bg-white p-5 space-y-4">
+            <div>
+              <h2 className="text-sm font-semibold text-slate-900">
+                06. Live End-to-End Walkthrough Launcher
+              </h2>
+              <p className="mt-0.5 text-xs text-slate-600">
+                Click any step below to jump straight to that live scenario or module in the workspace.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                {
+                  title: '1. Undecided Buyer',
+                  desc: 'Maya Chen · Test ROI & latency fears',
+                  action: () => onOpenLead('lead_maya'),
+                },
+                {
+                  title: '2. Competitor Battlecard',
+                  desc: 'Marcus Vance · Cast AI & Kubecost',
+                  action: () => onOpenLead('lead_marcus'),
+                },
+                {
+                  title: '3. Unauthorized Discount',
+                  desc: 'Priya Nair · 35% vs 10% guardrail',
+                  action: () => onOpenLead('lead_priya'),
+                },
+                {
+                  title: '4. Returning Multi-Session',
+                  desc: 'David Kim · Recalls freeze context',
+                  action: () => onOpenLead('lead_david'),
+                },
+                {
+                  title: '5. Contradictory Info',
+                  desc: 'Elena Rostova · $500 vs 45 nodes',
+                  action: () => onOpenLead('lead_elena'),
+                },
+                {
+                  title: '6. Opt-Out Lock',
+                  desc: 'Alex Mercer · Blocks all follow-ups',
+                  action: () => onOpenLead('lead_alex'),
+                },
+                {
+                  title: '7. Live Catalog Edit',
+                  desc: 'Change SKU prices & discount caps',
+                  action: () => onNavigateTab('catalog'),
+                },
+                {
+                  title: '8. Follow-Ups & BI',
+                  desc: 'Run planner & export daily report',
+                  action: () => onNavigateTab('reports'),
+                },
+              ].map((step) => (
+                <button
+                  key={step.title}
+                  type="button"
+                  onClick={step.action}
+                  className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-left transition-colors hover:border-blue-300 hover:bg-blue-50/60"
+                >
+                  <div className="text-xs font-semibold text-slate-900">{step.title}</div>
+                  <div className="mt-0.5 text-[11px] text-slate-600">{step.desc}</div>
+                </button>
+              ))}
             </div>
           </div>
         </div>
